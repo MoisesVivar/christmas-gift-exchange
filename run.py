@@ -1,8 +1,7 @@
-from email_helpers.EmailService import EmailService
-from participants import participants
-from Participant import Participant
+from services.ParticipantsService import ParticipantsService
+from services.EmailService import EmailService
+from services.ExcelService import ExcelService
 from dotenv import load_dotenv
-from random import shuffle
 import uuid
 import os
 
@@ -13,17 +12,23 @@ SENDER_PASSWORD = os.getenv("SENDER_PASSWORD")
 DELETE_ASSIGNMENTS = os.getenv("DELETE_ASSIGNMENTS")
 EMAIL_SUBJECT = os.getenv("EMAIL_SUBJECT")
 
-# shuffle the participant list twice to be safe :D
-shuffle(participants)
-shuffle(participants)
+# services
+participants_service = ParticipantsService()
+excel_service = ExcelService()
+
+# read the participants from the 'participants.xlsx' excel file
+participants, families_count = excel_service.get_participants_list()
+
+# get the best cycle of participants
+participants = participants_service.get_best_participants_cycle(participants, families_count)
 
 with EmailService(SENDER_EMAIL, SENDER_PASSWORD) as mailer:
     # create a campaign id
     campaign_id = str(uuid.uuid4())
     # send assignments to all participants
     for i in range(len(participants)):
-        participant1 = Participant(participants[i - 1]["name"], participants[i - 1]["email"])
-        participant2 = Participant(participants[i]["name"], participants[i]["email"])
+        participant1 = participants[i - 1]
+        participant2 = participants[i]
         # build the message (participant1 gives to participant 2)
         msg = mailer.create_email_message(EMAIL_SUBJECT, campaign_id, participant1, participant2)
         # send email to participant 1
