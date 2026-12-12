@@ -9,7 +9,7 @@ import os
 load_dotenv()
 SENDER_EMAIL = os.getenv("SENDER_EMAIL")
 SENDER_PASSWORD = os.getenv("SENDER_PASSWORD")
-DELETE_ASSIGNMENTS = os.getenv("DELETE_ASSIGNMENTS")
+DELETE_ASSIGNMENTS = os.getenv("DELETE_ASSIGNMENTS").strip().lower() == 'true'
 EMAIL_SUBJECT = os.getenv("EMAIL_SUBJECT")
 
 # services
