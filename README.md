@@ -42,7 +42,7 @@ git clone https://github.com/MoisesVivar/christmas-gift-exchange.git
 
 cd christmas-gift-exchange
 
-pip install \-r requirements.txt
+pip install -r requirements.txt
 ```
 
 ## Configuration
