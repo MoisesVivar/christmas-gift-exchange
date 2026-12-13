@@ -58,14 +58,21 @@ DELETE_ASSIGNMENTS=True
 
 Set `DELETE_ASSIGNMENTS=False` if you want to keep the sent emails.
 
-Update the `participant.py` list according to your needs.
+## Defining participants
+
+Include the participants of the exchange in the `participants.xlsx` Excel file which sits at the root of the project.
+
+- You can add all the participants in one sheet.
+
+- You can also organize participants in multiple sheets. 
+The program will try to avoid same-group assignments as much as possible.
 
 ## Usage
 
 Run the following command at the root of the project
 
 ```
-python send_assignments.py
+python run.py
 ```
 
 The application will:
@@ -73,6 +80,7 @@ The application will:
 1. Generate exchange assignments.
 2. Send a personalized email to each participant.
 3. Optionally remove the sent emails from Gmail.
+4. Stop gracefully if there are errors in the `participants.xlsx` Excel file and log them.
 
 ## Security
 
