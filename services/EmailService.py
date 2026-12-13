@@ -1,5 +1,5 @@
 from email.message import EmailMessage
-from Participant import Participant
+from models.Participant import Participant
 from random import shuffle
 from pathlib import Path
 import imaplib
@@ -12,7 +12,7 @@ class EmailService:
     def __init__(self, email, password):
         self.email = email
         self.password = password
-        self.template_path = Path("email_helpers/email_template.html")
+        self.template_path = Path("templates/email_template.html")
         self.html_template = self.load_html_template()
         self.context = ssl.create_default_context()
         self.smtp = None
